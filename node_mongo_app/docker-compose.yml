@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
+    networks:
+      - node-mongo-net
+    volumes:
+      - mongo_data:/data/db
+
+  nodeapp:
+    build: .
+    container_name: node-app
+    ports:
+      - "3000:3000"
+    networks:
+      - node-mongo-net
+    depends_on:
+      - mongo
+    volumes:
+      - ./logs:/app/logs
+
+networks:
+  node-mongo-net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+

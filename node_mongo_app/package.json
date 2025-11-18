@@ -1,0 +1,14 @@
+{
+  "name": "node-mongo-app",
+  "version": "1.0.0",
+  "description": "Node.js + MongoDB demo app",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongodb": "^5.7.0"
+  }
+}
+
